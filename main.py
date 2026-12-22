@@ -212,18 +212,20 @@ def process_like(message, region, uid):
     try:
         player_uid = str(response.get("UID", uid)).strip()
         player_name = response.get("PlayerNickname", "N/A")
-        region = str(response.get("Region", "N/A"))
-        likes_before = str(response.get("LikesbeforeCommand", "N/A"))
-        likes_after = str(response.get("LikesafterCommand", "N/A"))
-        likes_given = str(response.get("LikesGivenByAPI", "N/A"))
-
-        total_like = likes_after
-
-        usage["used"] += 1
-        usage["last_used"] = now_utc
-        like_tracker[user_id] = usage
         
-        response_text = f"""✅ *Request Processed Successfully*\n\n👤 *Name:* `{player_name}`\n🆔 *UID:* `{player_uid}`\n🌍 *Region:* `{region}`\n🤡 *Likes Before:* `{likes_before}`\n📈 *Likes Added:* `{likes_given}`\n🗿 *Total Likes Now:* `{total_like}`\n🔐 *Remaining Requests:* `{max_limit - usage['used']}`\n👑 *Credit:* @itzpaglu"""
+        remaining_requests = max_limit - usage["used"]
+
+        response_text = (
+            "*Request Processed Successfully*\n\n"
+            f"*Name:* `{player_name}`\n"
+            f"*UID:* `{player_uid}`\n"
+            f"*Region:* `{region}`\n"
+            f"*Likes Before:* `{likes_before}`\n"
+            f"*Likes Added:* `{likes_given}`\n"
+            f"*Total Likes Now:* `{total_like}`\n"
+            f"*Remaining Requests:* `{remaining_requests}`\n"
+            "*Credit:* @itzpaglu"
+        )
 
         markup = InlineKeyboardMarkup()
 
@@ -233,6 +235,8 @@ def process_like(message, region, uid):
             text=response_text,
             reply_markup=markup,
             parse_mode="Markdown"
+        )
+
         )
 
     except Exception as e:
