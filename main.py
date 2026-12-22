@@ -30,7 +30,7 @@ if not BOT_TOKEN:
 
 REQUIRED_CHANNELS = ["@DYDEXO_67_OFFICIAL"]
 GROUP_JOIN_LINK = "https://t.me/DYDEXO_LIKES_GROUP"
-OWNER_ID = your tg user id (9014448489)    
+OWNER_ID = OWNER_ID = (9014448489)  
 OWNER_USERNAME = "@dydexo_67"
 
 bot = telebot.TeleBot("9154037140:AAGxT-cUTGPMuKg0Xorq2wl2uhhQbL9zCfw")
