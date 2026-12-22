@@ -33,7 +33,8 @@ GROUP_JOIN_LINK = "https://t.me/DYDEXO_LIKES_GROUP"
 OWNER_ID = your tg user id (9014448489)    
 OWNER_USERNAME = "@dydexo_67"
 
-bot = telebot.TeleBot(BOT_TOKEN)
+bot = telebot.TeleBot("9154037140:AAGxT-cUTGPMuKg0Xorq2wl2uhhQbL9zCfw")
+
 like_tracker = {}   # in-memory cache
 
 # Flask app for webhook
@@ -42,7 +43,7 @@ app = Flask(__name__)
 # === DATA RESET ===
 
 def reset_limits():
-    """Daily reset of usage tracker (in-memory only)."""
+    """Daily reset of usage tracker (in-memory only)."4:00AM"IST"
     while True:
         try:
             # Calculate time until next 00:00 UTC
