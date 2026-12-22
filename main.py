@@ -237,7 +237,7 @@ def process_like(message, region, uid):
             parse_mode="Markdown"
         )
 
-        )
+        
 
     except Exception as e:
         logger.error(f"Error in process_like: {e}")
